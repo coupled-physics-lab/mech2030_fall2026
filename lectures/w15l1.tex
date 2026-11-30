@@ -1,0 +1,418 @@
+% Lecture notes: Week 15, Lecture 1 -- Final Exam Review Session 1
+% To hide this lecture from the website, add a line containing only:  % draft
+% To set the date shown on the website, add a line like:  % posted: 2026-09-02
+\documentclass[11pt]{article}
+\usepackage{mech2030notes}
+\begin{document}
+
+% ##################################################################
+%  WEEK 15, LECTURE 1
+% ##################################################################
+\lecture{15}{1}{Final Exam Review Session 1}
+
+\subsection*{Logistics}
+\begin{itemize}
+  \item \textbf{Final exam:} Wednesday, December~9, 5--7\,pm, Aronoff 4400.
+  \item The formula sheet and study guide are posted on Canvas.
+  \item Complete HW~12 (on FEM) to drop your lowest quiz.
+\end{itemize}
+
+% ==================================================================
+\section*{Axial Loading \normalsize(HW~4, Prob.~1)}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.62\textwidth}
+\centering
+\begin{tikzpicture}
+  \lwall{0}{-1.1}{1.1}
+  % segments
+  \draw[beam] (0,-0.3) rectangle (1.3,0.3);
+  \draw[beam] (1.3,-0.8) rectangle (3.7,0.8);
+  \draw[beam] (3.7,-0.5) rectangle (5.4,0.5);
+  \node[pin] at (0,0) {};
+  \node[left] at (-0.35,0) {$A$};
+  \node[below right=-1pt] at (5.4,-0.5) {$C$};
+  % section properties
+  \node[above] at (0.65,0.3) {$E_1, A_1$};
+  \node[above] at (2.5,0.8) {$E_2, A_2$};
+  \node[above] at (4.55,0.5) {$E_3, A_3$};
+  % loads
+  \draw[force] (0.55,0) -- (1.28,0);
+  \node[below] at (0.9,-0.3) {$F_1$};
+  \draw[force] (4.45,0) -- (3.72,0);
+  \node[below] at (4.1,-0.5) {$F_2$};
+  \draw[force] (5.4,0) -- (6.4,0) node[right] {$F_3$};
+  % dimensions
+  \draw[dim] (0,-1.35) -- (1.3,-1.35) node[midway, below] {$L_1$};
+  \draw[dim] (1.3,-1.35) -- (3.7,-1.35) node[midway, below] {$L_2$};
+  \draw[dim] (3.7,-1.35) -- (5.4,-1.35) node[midway, below] {$L_3$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.34\textwidth}
+\textbf{Q:} What is $\delta_C$?
+\end{minipage}
+
+\medskip
+\begin{itemize}[label=$\rightarrow$]
+  \item We will use \emph{superposition} and $\delta = \dfrac{NL}{EA}$.
+  \item We need $N$ in \emph{each} section.
+\end{itemize}
+
+\subsection*{Global FBD}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (6,0);
+  \foreach \x in {0,2,4,6} \node[pin] at (\x,0) {};
+  \draw[force] (-1.2,0) node[left] {$F_A$} -- (-0.08,0);
+  \draw[force] (1.2,-0.35) -- (2,-0.35);  \node[below] at (1.6,-0.4) {$F_1$};
+  \draw[force] (4.8,-0.35) -- (4,-0.35);  \node[below] at (4.4,-0.4) {$F_2$};
+  \draw[force] (6.08,0) -- (7.2,0) node[right] {$F_3$};
+\end{tikzpicture}
+\end{center}
+
+\[
+  \textstyle\sum F_x = 0
+  \quad\rightarrow\quad
+  F_A + F_1 - F_2 + F_3 = 0
+  \quad\Rightarrow\quad
+  \boxed{F_A = F_2 - F_1 - F_3}
+\]
+
+\noindent
+Substituting $F_A$ and marking the three cuts:
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (6,0);
+  \foreach \x in {0,2,4,6} \node[pin] at (\x,0) {};
+  \draw[force] (-1.2,0) node[left] {$(F_2 - F_1 - F_3)$} -- (-0.08,0);
+  \draw[force] (1.2,-0.35) -- (2,-0.35);  \node[below] at (1.6,-0.4) {$F_1$};
+  \draw[force] (4.8,-0.35) -- (4,-0.35);  \node[below] at (4.4,-0.4) {$F_2$};
+  \draw[force] (6.08,0) -- (7.2,0) node[right] {$F_3$};
+  \foreach \x/\n in {1/1, 3/2, 5/3} {
+    \draw[semithick] (\x-0.12,-0.15) -- (\x-0.02,0.15) (\x+0.02,-0.15) -- (\x+0.12,0.15);
+    \node[above] at (\x,0.2) {cut \n};
+  }
+\end{tikzpicture}
+\end{center}
+
+\subsection*{``Cut'' 1 (left side)}
+
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+  \cutbar{0}{1.4}{0.3}{2}
+  \node[pin] at (0,0) {};
+  \draw[force] (-1.0,0) node[left] {$(F_2 - F_1 - F_3)$} -- (-0.08,0);
+  \draw[force] (1.5,0) -- (2.5,0) node[right] {$N_1$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\[
+  \textstyle\sum F_x = 0 \;\rightarrow\; F_2 - F_1 - F_3 + N_1 = 0
+\]
+\[
+  \boxed{N_1 = F_1 + F_3 - F_2}
+\]
+\end{minipage}
+
+\subsection*{``Cut'' 2 (right side)}
+
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+  \cutbar{0}{2.4}{0.3}{1}
+  \node[pin] at (1.2,0) {}; \node[pin] at (2.4,0) {};
+  \draw[force] (-0.1,0) -- (-1.1,0) node[left] {$N_2$};
+  \draw[force] (2.0,-0.6) -- (1.2,-0.6);  \node[below] at (1.6,-0.65) {$F_2$};
+  \draw[force] (2.48,0) -- (3.5,0) node[right] {$F_3$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\[
+  \textstyle\sum F_x = 0 \;\rightarrow\; -N_2 - F_2 + F_3 = 0
+\]
+\[
+  \boxed{N_2 = -F_2 + F_3}
+\]
+\end{minipage}
+
+\subsection*{``Cut'' 3 (right side)}
+
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+  \cutbar{0}{1.4}{0.3}{1}
+  \node[pin] at (1.4,0) {};
+  \draw[force] (-0.1,0) -- (-1.1,0) node[left] {$N_3$};
+  \draw[force] (1.48,0) -- (2.5,0) node[right] {$F_3$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\[
+  \textstyle\sum F_x = 0 \;\rightarrow\; -N_3 + F_3 = 0
+\]
+\[
+  \boxed{N_3 = F_3}
+\]
+\end{minipage}
+
+\subsection*{Displacement of $C$}
+
+\begin{align*}
+  \delta_C &= \sum_{i=1}^{3} \frac{N_i L_i}{E_i A_i}
+            = \frac{N_1 L_1}{E_1 A_1} + \frac{N_2 L_2}{E_2 A_2} + \frac{N_3 L_3}{E_3 A_3}
+\end{align*}
+\begin{center}
+\fbox{\fbox{$\displaystyle
+  \delta_C = \frac{(F_1 + F_3 - F_2)\,L_1}{E_1 A_1}
+           + \frac{(-F_2 + F_3)\,L_2}{E_2 A_2}
+           + \frac{F_3\,L_3}{E_3 A_3}
+$}}
+\end{center}
+
+\subsection*{Notes}
+\begin{itemize}
+  \item Use the \emph{global} FBD for \emph{reactions}, and ``cut'' FBDs for
+        \emph{internal forces}.
+  \item For ``cut'' FBDs, choose the left or right side based on which is
+        \emph{easiest}.
+  \item Each section with constant $(E, A, N)$ gets its own $\dfrac{NL}{EA}$
+        contribution.
+\end{itemize}
+
+% ==================================================================
+\section*{Torsion \normalsize(Quiz~5, Form~A)}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+  \lwall{0}{-0.9}{0.9}
+  \draw[beam] (0,-0.35) rectangle (5,0.35);
+  \node[pin] at (0,0) {};
+  \node[left] at (-0.35,0) {$A$};
+  \node[pin] at (2.5,0) {};
+  \node[above] at (2.5,0.35) {$B$};
+  \node[above] at (5,0.35) {$C$};
+  \node[above] at (1.25,0.35) {$r,\ G$};
+  \draw[torque] (3.4,-0.7) -- (2.5,-0.7) node[left] {$T_1$};
+  \draw[torque] (5.08,0) -- (6.1,0) node[right] {$T_2$};
+  \draw[dim] (0,-1.2) -- (2.5,-1.2) node[midway, below] {$L_1$};
+  \draw[dim] (2.5,-1.2) -- (5,-1.2) node[midway, below] {$L_2$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\textbf{Q:} Find
+\begin{enumerate}[label=(\alph*), itemsep=0pt]
+  \item $\tau_{\max}^{AB}$ and $\tau_{\max}^{BC}$
+  \item $\phi_B$
+  \item $\phi_C$
+\end{enumerate}
+\end{minipage}
+
+\subsection*{(a) Global FBD}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (5,0);
+  \foreach \x in {0,2.5,5} \node[pin] at (\x,0) {};
+  \node[above] at (0,0.05) {$A$};
+  \node[above] at (2.5,0.05) {$B$};
+  \node[above] at (5,0.05) {$C$};
+  \foreach \x/\n in {1.25/1, 3.75/2} {
+    \draw[semithick] (\x-0.12,-0.15) -- (\x-0.02,0.15) (\x+0.02,-0.15) -- (\x+0.12,0.15);
+    \node[above] at (\x,0.2) {cut \n};
+  }
+  \draw[torque] (-1.2,0) node[left] {$T_A$} -- (-0.08,0);
+  \draw[torque] (3.4,-0.4) -- (2.5,-0.4);  \node[below] at (2.95,-0.45) {$T_1$};
+  \draw[torque] (5.08,0) -- (6.2,0) node[right] {$T_2$};
+\end{tikzpicture}
+\end{center}
+
+\[
+  \textstyle\sum T_x = 0
+  \quad\rightarrow\quad
+  T_A - T_1 + T_2 = 0
+  \quad\Rightarrow\quad
+  \boxed{T_A = T_1 - T_2}
+\]
+
+\subsection*{``Cut'' 1, $AB$ (left side)}
+
+\noindent
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+  \cutbar{0}{1.6}{0.3}{2}
+  \node[pin] at (0,0) {};
+  \draw[torque] (-1.1,0) node[left] {$T_A$} -- (-0.08,0);
+  \draw[torque] (1.7,0) -- (2.8,0) node[right] {$T_{AB}$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\[
+  \textstyle\sum T_x = 0 \;\rightarrow\; T_A + T_{AB} = 0
+\]
+\[
+  \boxed{T_{AB} = -T_A = T_2 - T_1}
+\]
+\end{minipage}
+
+\subsection*{``Cut'' 2, $BC$ (right side)}
+
+\noindent
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+  \cutbar{0}{1.6}{0.3}{1}
+  \node[pin] at (1.6,0) {};
+  \draw[torque] (-0.1,0) -- (-1.2,0) node[left] {$T_{BC}$};
+  \draw[torque] (1.68,0) -- (2.8,0) node[right] {$T_2$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\[
+  \textstyle\sum T_x = 0 \;\rightarrow\; -T_{BC} + T_2 = 0
+\]
+\[
+  \boxed{T_{BC} = T_2}
+\]
+\end{minipage}
+
+\subsection*{Maximum shear stresses}
+
+With $c = r$ and $J = \frac{\pi}{2} r^4$ in both segments:
+\[
+  \tau_{\max}^{AB} = \frac{T_{AB}\,c_{AB}}{J_{AB}}
+                    = \frac{(T_2 - T_1)\,r}{\frac{\pi}{2} r^4}
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\displaystyle \tau_{\max}^{AB} = \frac{2(T_2 - T_1)}{\pi r^3}$}}
+\]
+\[
+  \tau_{\max}^{BC} = \frac{T_{BC}\,c_{BC}}{J_{BC}}
+                    = \frac{T_2\,r}{\frac{\pi}{2} r^4}
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\displaystyle \tau_{\max}^{BC} = \frac{2T_2}{\pi r^3}$}}
+\]
+
+\subsection*{(b) Angle of twist at $B$}
+
+\[
+  \phi_B = \phi_{AB} = \frac{T_{AB}\,L_{AB}}{G_{AB}\,J_{AB}}
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\displaystyle \phi_B = \frac{(T_2 - T_1)\,L_1}{G\left(\frac{\pi}{2} r^4\right)}$}}
+\]
+
+\subsection*{(c) Angle of twist at $C$}
+
+\begin{align*}
+  \phi_C &= \phi_B + \phi_{BC}
+          = \phi_B + \frac{T_{BC}\,L_{BC}}{G_{BC}\,J_{BC}}
+\end{align*}
+\begin{center}
+\fbox{\fbox{$\displaystyle
+  \phi_C = \phi_B + \frac{T_2\,L_2}{G\left(\frac{\pi}{2} r^4\right)}
+$}}
+\end{center}
+
+\subsection*{Notes}
+Always draw:
+\begin{itemize}[label=$\rightarrow$]
+  \item \emph{reactions} in the \emph{positive global direction};
+  \item \emph{internal} forces (and torques) in the \emph{positive sign convention}.
+\end{itemize}
+
+% ==================================================================
+\clearpage
+\section*{Stress Concentrations \normalsize(Quiz~8, Prob.~1, Form~A)}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.42]
+  % plate outline with fillets of radius r = 0.6 (drawn) at the step
+  \draw[thick, fill=gray!12]
+    (0,2) -- (4,2) arc[start angle=270, end angle=360, radius=0.6]
+    -- (4.6,3) -- (10,3) -- (10,-3) -- (4.6,-3) -- (4.6,-2.6)
+    arc[start angle=0, end angle=90, radius=0.6] -- (0,-2) -- cycle;
+  \draw[thick, fill=white] (7.5,0) circle (0.45);
+  % loads
+  \draw[force] (0,0) -- (-2.2,0) node[left] {$P$};
+  \draw[force] (10,0) -- (12.2,0) node[right] {$P$};
+  % dimensions
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thin] (1.6,-2) -- (1.6,2);
+  \node[right] at (1.6,0) {$4''$};
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thin] (5.6,-3) -- (5.6,3);
+  \node[right] at (5.6,1.4) {$6''$};
+  \draw[thinarrow] (11.0,4.3) node[above] {$0.9''$ dia.} -- (7.82,0.32);
+  \draw[thinarrow] (3.2,4.3) node[above] {$r$} -- (4.12,2.55);
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+If $P = \SI{15}{kips}$ and $t = 0.25''$, find:
+\begin{enumerate}[label=(\alph*), itemsep=0pt]
+  \item $\sigma_{\max}^{\text{hole}}$
+  \item $r$ such that $\sigma_{\max}^{\text{fillet}} = \sigma_{\max}^{\text{hole}}$
+\end{enumerate}
+\end{minipage}
+
+\subsection*{(a) Hole}
+
+\[
+  \frac{2r}{D} = \frac{0.9''}{6.0''} = 0.15
+  \qquad\Rightarrow\qquad
+  \boxed{K^{\text{hole}} = 2.6}
+  \qquad\text{(from the chart)}
+\]
+\[
+  \sigma_{\text{avg}}^{\text{hole}} = \frac{P}{t\,d}
+  = \frac{\SI{15e3}{lb}}{(0.25'')(6'' - 0.9'')}
+  = \SI{11.76}{ksi}
+\]
+\[
+  \sigma_{\max}^{\text{hole}} = \sigma_{\text{avg}}^{\text{hole}}\,K^{\text{hole}}
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\displaystyle \sigma_{\max}^{\text{hole}} = \SI{30.59}{ksi}$}}
+\]
+
+\subsection*{(b) Fillet}
+
+Here $r$ is \emph{unknown}.
+\[
+  \sigma_{\text{avg}}^{\text{fillet}} = \frac{P}{t\,d}
+  = \frac{\SI{15e3}{lb}}{(0.25'')(4'')}
+  = \SI{15}{ksi}
+\]
+We need
+\[
+  \sigma_{\max}^{\text{fillet}} = \sigma_{\text{avg}}^{\text{fillet}}\,K^{\text{fillet}}
+  = \sigma_{\max}^{\text{hole}}
+  \quad\Rightarrow\quad
+  K^{\text{fillet}} = \frac{\sigma_{\max}^{\text{hole}}}{\sigma_{\text{avg}}^{\text{fillet}}}
+  = \frac{30.59}{15} = 2.04
+\]
+The plate has $\dfrac{D}{d} = \dfrac{6''}{4''} = 1.5$, and we need $K^{\text{fillet}} = 2.04$.
+
+\medskip\noindent
+Using the chart for $D/d = 1.5$: $\;\dfrac{r}{d} = 0.14$ gives $K^{\text{fillet}} \approx 2.05$. Thus
+\begin{center}
+\fbox{\fbox{$\displaystyle r = (0.14)\,d = 0.56''$}}
+\end{center}
+
+\end{document}
