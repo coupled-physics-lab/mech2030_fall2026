@@ -1,0 +1,443 @@
+% Lecture notes: Week 15, Lecture 2 -- Final Exam Review Session 2
+% To hide this lecture from the website, add a line containing only:  % draft
+% To set the date shown on the website, add a line like:  % posted: 2026-09-02
+\documentclass[11pt]{article}
+\usepackage{mech2030notes}
+\begin{document}
+
+% ##################################################################
+%  WEEK 15, LECTURE 2
+% ##################################################################
+\lecture{15}{2}{Final Exam Review Session 2}
+
+% ==================================================================
+\section*{Bending \normalsize(HW~6, Prob.~2)}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.66\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \lwall{0}{-0.8}{0.8}
+  \draw[beam] (0,-0.25) rectangle (5,0.25);
+  \node[pin] at (0,0) {};
+  \node[left] at (-0.35,0) {$A$};
+  \draw[force] (2,1.2) node[above] {$P$} -- (2,0.27);
+  \draw[force] (5,1.2) node[above] {$2P$} -- (5,0.27);
+  \draw[axis] (0.1,-0.55) -- (0.8,-0.55) node[right] {$x$};
+  \draw[dim] (0,-1.05) -- (2,-1.05) node[midway, below] {$\SI{2}{m}$};
+  \draw[dim] (2,-1.05) -- (5,-1.05) node[midway, below] {$\SI{3}{m}$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.3\textwidth}
+\centering
+Cross-section\\[4pt]
+\begin{tikzpicture}
+  \draw[thick, fill=gray!12] (0,0) rectangle (0.5,1.5);
+  \draw[dim] (0.8,0) -- (0.8,1.5) node[midway, right] {$\SI{90}{mm}$};
+  \draw[dim] (0,-0.3) -- (0.5,-0.3) node[midway, below] {$\SI{30}{mm}$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\noindent\textbf{Q:}
+\begin{itemize}
+  \item Draw the shear and moment diagrams.
+  \item If $\sigma_{\text{allow}} = \SI{200}{MPa}$, what is $P_{\max}$?
+        \quad\then\ an \emph{inverse} (design) problem.
+\end{itemize}
+
+\subsection*{Global FBD}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) -- (5,0);
+  \foreach \x in {0,2,5} \node[pin] at (\x,0) {};
+  \draw[force] (-1.2,0) node[left] {$A_x$} -- (-0.08,0);
+  \draw[force] (0,-1.0) node[left] {$A_y$} -- (0,-0.08);
+  \ccwm{0}{0}{}
+  \node at (-0.45,0.55) {$M_A$};
+  \draw[force] (2,1.0) node[above] {$P$} -- (2,0.08);
+  \draw[force] (5,1.0) node[above] {$2P$} -- (5,0.08);
+  \draw[dim] (0.15,-0.55) -- (2,-0.55) node[midway, below] {$\SI{2}{m}$};
+  \draw[dim] (2,-0.55) -- (5,-0.55) node[midway, below] {$\SI{3}{m}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{align*}
+  \textstyle\sum F_x &= 0 \;\rightarrow\; \boxed{A_x = 0} \\
+  \textstyle\sum F_y &= 0 \;\rightarrow\; A_y - P - 2P = 0
+     \;\rightarrow\; \boxed{A_y = 3P} \quad (\si{N}) \\
+  \textstyle\sum M^{(A)} &= 0 \;\rightarrow\; M_A - (\SI{2}{m})P - (\SI{5}{m})(2P) = 0
+     \;\rightarrow\; \boxed{M_A = 12P} \quad (\si{N.m})
+\end{align*}
+
+\subsection*{Shear diagram}
+
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\begin{itemize}
+  \item Jump $+A_y$ at $x = 0$
+  \item Jump $-P$ at $x = \SI{2}{m}$
+  \item Jump $-2P$ at $x = \SI{5}{m}$
+\end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.6\textwidth}
+\centering
+\begin{tikzpicture}[xscale=1.0, yscale=0.6]
+  \fill[pattern=north east lines, pattern color=gray!70] (0,0) rectangle (2,3);
+  \fill[pattern=north east lines, pattern color=gray!70] (2,0) rectangle (5,2);
+  \draw[axis] (0,0) -- (5.7,0) node[right] {$x$};
+  \draw[axis] (0,0) -- (0,4.0) node[above] {$V(x)$ \ (\si{N})};
+  \draw[very thick] (0,0) -- (0,3) -- (2,3) -- (2,2) -- (5,2) -- (5,0);
+  \foreach \x in {1,2,3,4,5} \draw (\x,0.1) -- (\x,-0.1);
+  \node[below] at (2,-0.1) {$\SI{2}{m}$};
+  \node[below] at (5,-0.1) {$\SI{5}{m}$};
+  \node[above] at (1,3) {$3P$};
+  \node[above] at (4,2) {$2P$};
+  % jump arrows
+  \draw[force] (-0.3,0) -- (-0.3,3);
+  \node[left] at (-0.3,1.5) {$+A_y$};
+  \draw[force] (2.3,3) -- (2.3,2.05);
+  \node[right] at (2.3,2.65) {$-P$};
+  \draw[force] (5.3,2) -- (5.3,0.05);
+  \node[right] at (5.3,1) {$-2P$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{Moment diagram}
+
+\noindent
+\begin{minipage}[c]{0.46\textwidth}
+\begin{itemize}
+  \item Jump $-M_A$ at $x = 0$
+  \item $\Delta M_1 = \int_0^{\SI{2}{m}} V\,dx = (\SI{2}{m})(3P) = +6P$
+  \item $\Delta M_2 = \int_{\SI{2}{m}}^{\SI{5}{m}} V\,dx = (\SI{3}{m})(2P) = +6P$
+\end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.9, yscale=0.22]
+  \fill[pattern=north east lines, pattern color=gray!70] (0,0) -- (0,-12) -- (2,-6) -- (5,0) -- cycle;
+  \draw[axis] (0,0) -- (5.7,0) node[right] {$x$};
+  \draw[axis] (0,-13.5) -- (0,3.0) node[above] {$M(x)$ \ (\si{N.m})};
+  \draw[very thick] (0,0) -- (0,-12) -- (2,-6) -- (5,0);
+  \foreach \x in {1,2,3,4,5} \draw (\x,0.4) -- (\x,-0.4);
+  \node[above] at (2,0.3) {$\SI{2}{m}$};
+  \node[above] at (5,0.3) {$\SI{5}{m}$};
+  \fill (0,-12) circle (2pt) (2,-6) circle (2pt);
+  \node[below right] at (0,-12) {$-12P$};
+  \node[above left, fill=white, inner sep=1pt] at (2,-6) {$-6P$};
+  % jump at x = 0
+  \draw[force] (-0.3,0) -- (-0.3,-12);
+  \node[left] at (-0.3,-6) {$-M_A$};
+  % slopes (V > 0, so M increases)
+  \draw[force] (0.48,-12.24) -- (1.88,-8.04);
+  \draw[force] (2.6,-6.33) -- (4.7,-2.33);
+  % changes in moment
+  \draw[dim] (2.3,-12) -- (2.3,-6);
+  \node[right] at (2.3,-10.5) {$\Delta M_1$};
+  \draw[dim] (5.3,-6) -- (5.3,0);
+  \node[right] at (5.3,-3) {$\Delta M_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{Maximum load $P$}
+
+\then\ The maximum moment (magnitude) is $\;|M_{\max}| = 12P\;$ at $x = 0$.
+
+\noindent
+\then\ The associated stress is $\;\boxed{\sigma_{\max} = \dfrac{|M_{\max}|\,c}{I}}$
+
+\medskip
+\noindent
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+  \draw[thick, fill=gray!12] (0,0) rectangle (1.2,2.4);
+  \draw[dashed] (-0.8,1.2) -- (2.0,1.2);
+  \node[left] at (-0.8,1.2) {N.A.};
+  \draw[dim] (0,2.7) -- (1.2,2.7) node[midway, above] {$b$};
+  \draw[dim] (-0.35,0) -- (-0.35,2.4);
+  \node[left] at (-0.35,0.55) {$h$};
+  \draw[dim] (1.5,1.2) -- (1.5,2.4) node[midway, right] {$c$};
+  \draw[axis] (-1.6,1.9) -- (-1.6,2.6) node[above] {$y$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
+Here,
+\[
+  c = \frac{h}{2}, \qquad I = \frac{1}{12}\,b h^3
+\]
+\end{minipage}
+
+\medskip
+\noindent
+\then\ Design limit:
+\[
+  \sigma_{\max} = \frac{(12P)\left(\frac{h}{2}\right)}{\frac{1}{12}\,b h^3}
+  = \frac{72P}{b h^2} = \sigma_{\text{allow}}
+  \qquad\xrightarrow{\text{solve for } P}\qquad
+  P_{\max} = \frac{\sigma_{\text{allow}}\,b h^2}{72}
+\]
+\[
+  P_{\max} = \frac{(\SI{200e6}{Pa})(\SI{0.03}{m})(\SI{0.09}{m})^2}{72}
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$P_{\max} = \SI{675}{N}$}}
+\]
+
+% ==================================================================
+\clearpage
+\section*{Mohr's Circle \normalsize(W10L3, Prob.~3)}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick, fill=gray!12] (0,0) rectangle (2.2,2.2);
+  % seam from top-left corner at 70 deg to the top edge
+  \draw[semithick] (0,2.2) -- ($(0,2.2)+(-70:2.341)$);
+  \draw[thin] (0.35,2.2) arc[start angle=0, end angle=-70, radius=0.35];
+  \node at (0.62,1.88) {\small$\ang{70}$};
+  % normal stresses
+  \draw[force] (2.25,1.1) -- (3.0,1.1) node[right] {$\SI{120}{MPa}$};
+  \draw[force] (-0.05,1.1) -- (-0.8,1.1);
+  \draw[force] (1.1,2.25) -- (1.1,3.0) node[above] {$\SI{60}{MPa}$};
+  \draw[force] (1.1,-0.05) -- (1.1,-0.8);
+  % shear (positive tau_xy)
+  \draw[force] (2.45,0.4) -- (2.45,1.8);
+  \node[right] at (2.45,2.0) {$\SI{45}{MPa}$};
+  \draw[force] (-0.25,1.8) -- (-0.25,0.4);
+  \draw[force] (0.4,2.45) -- (1.8,2.45);
+  \draw[force] (1.8,-0.25) -- (0.4,-0.25);
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\textbf{Q:}
+\begin{itemize}
+  \item What are $(\sigma_1, \sigma_2)$ and their orientations
+        $(\theta_{p1}, \theta_{p2})$?
+  \item What is $\tau_{\max}$ and its orientation $\theta_s$?
+  \item What are the normal and shear stresses on the seam?
+\end{itemize}
+\end{minipage}
+
+\medskip
+\noindent
+$\rightarrow$ 2D stress state: \quad
+$\sigma_x = \SI{120}{MPa}$, \quad $\sigma_y = \SI{60}{MPa}$, \quad
+$\tau_{xy} = \SI{45}{MPa}$.
+
+\subsection*{Draw Mohr's circle}
+
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}[x=0.033cm, y=0.033cm]
+  % axes (tau positive downward)
+  \draw[axis] (0,0) -- (165,0) node[right] {$\sigma$ (\si{MPa})};
+  \draw[axis] (0,72) -- (0,-75) node[below] {$\tau$ (\si{MPa})};
+  \foreach \s in {30,60,90,120} {
+    \draw (\s,2) -- (\s,-2);
+  }
+  \node[below left=-1pt, font=\scriptsize] at (30,0) {30};
+  \node[above, font=\scriptsize] at (60,1) {60};
+  \node[above, font=\scriptsize] at (120,1) {120};
+  \foreach \t/\l in {60/$-60$, 30/$-30$, -30/$+30$, -60/$+60$} {
+    \draw (-2,\t) -- (2,\t);
+    \node[left, font=\scriptsize] at (-2,\t) {\l};
+  }
+  % circle
+  \draw[thick] (90,0) circle (54.08);
+  \draw[thick] (60,45) -- (120,-45);
+  \draw[semithick] (90,0) -- (90,-54.08);
+  \foreach \p in {(60,45),(120,-45),(144.08,0),(35.92,0),(90,0),(90,-54.08)}
+    \fill \p circle (1.6);
+  \node[above left, font=\small] at (60,45) {$(60,-45)$};
+  \node[below right, font=\small] at (120,-45) {$(120,45)$};
+  \node[above right, font=\small] at (144.08,0) {$\sigma_1$};
+  \node[above left, font=\small] at (35.92,0) {$\sigma_2$};
+  \node[above left, font=\small] at (90,0) {$\sigma_{\text{avg}}$};
+  \node[below, font=\small] at (90,-54.08) {$\tau_{\max}$};
+  \node[font=\small] at (111,-16) {$R$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\textbf{Stresses:}
+\begin{align*}
+  \sigma_{\text{avg}} &= \frac{\sigma_x + \sigma_y}{2} = \SI{90}{MPa} \\
+  R &= \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}
+     = \SI{54.08}{MPa} \\
+  \sigma_1 &= \sigma_{\text{avg}} + R, \qquad
+  \sigma_2 = \sigma_{\text{avg}} - R
+\end{align*}
+\begin{center}
+\fbox{\fbox{$\begin{aligned}
+  \sigma_1 &= \SI{144.08}{MPa} \\
+  \sigma_2 &= \SI{35.92}{MPa}
+\end{aligned}$}}
+\end{center}
+Also,\quad
+\fbox{\fbox{$\tau_{\max} = R = \SI{54.08}{MPa}$}}
+\end{minipage}
+
+\subsection*{Angles}
+
+\begin{center}
+\begin{tikzpicture}[x=0.055cm, y=0.055cm]
+  % lower half of the circle (tau positive downward)
+  \draw[thick] (144.08,0) arc[start angle=0, end angle=-180, radius=54.08];
+  \draw[thin] (30,0) -- (150,0);
+  \draw[thick] (90,0) -- (120,-45);
+  \draw[semithick] (90,0) -- (90,-54.08);
+  \draw[dotted, thick] (120,0) -- (120,-45);
+  \foreach \p in {(35.92,0),(60,0),(90,0),(120,0),(144.08,0),(120,-45),(90,-54.08)}
+    \fill \p circle (1.2);
+  \node[above] at (35.92,0) {$\sigma_2$};
+  \node[above] at (60,0) {$\sigma_y$};
+  \node[above] at (120,0) {$\sigma_x$};
+  \node[above] at (144.08,0) {$\sigma_1$};
+  \node[below right] at (120,-45) {$(\sigma_x, \tau_{xy})$, \ $\theta = \ang{0}$};
+  \node[below] at (90,-54.08) {$\tau_{\max}$};
+  % (sigma_x - sigma_y)/2 and tau_xy
+  \draw[dim] (90,10) -- (120,10) node[midway, above] {$\frac{\sigma_x - \sigma_y}{2}$};
+  \node[right] at (120,-22) {$\tau_{xy}$};
+  % angle arcs
+  \draw[force] ($(90,0)+(-56.31:14)$) arc[start angle=-56.31, end angle=0, radius=14];
+  \node at ($(90,0)+(-31:21)$) {\small$2\theta_{p1}$};
+  \draw[force] ($(90,0)+(-56.31:24)$) arc[start angle=-56.31, end angle=-180, radius=24];
+  \node at ($(90,0)+(-145:31)$) {$2\theta_{p2}$};
+  \draw[force] ($(90,0)+(-56.31:34)$) arc[start angle=-56.31, end angle=-90, radius=34];
+  \node at ($(90,0)+(-72:41)$) {$2\theta_s$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Graphically,
+\[
+  \tan(2\theta_{p1}) = \frac{\tau_{xy}}{\left(\frac{\sigma_x - \sigma_y}{2}\right)}
+  \quad\rightarrow\quad
+  \theta_{p1} = \frac{1}{2}\tan^{-1}\!\left(\frac{2\tau_{xy}}{\sigma_x - \sigma_y}\right)
+  = \frac{1}{2}\tan^{-1}\!\left(\frac{2(\SI{45}{MPa})}{\SI{120}{MPa} - \SI{60}{MPa}}\right)
+\]
+\begin{center}
+\fbox{\fbox{$\theta_{p1} = \ang{28.15}$}}
+\end{center}
+
+\noindent
+Also graphically, $2\theta_{p1}$ and $2\theta_{p2}$ together make a straight line:
+\[
+  |2\theta_{p2}| + |2\theta_{p1}| = \ang{180}
+  \quad\rightarrow\quad
+  |\theta_{p2}| = \ang{90} - |\theta_{p1}| = \ang{61.85}
+\]
+but $\theta_{p2}$ is clockwise, so \quad
+\fbox{\fbox{$\theta_{p2} = -\ang{61.85}$}}
+
+\medskip
+\noindent
+Similarly, $2\theta_s$ and $2\theta_{p1}$ together make a right angle:
+\[
+  |2\theta_s| + |2\theta_{p1}| = \ang{90}
+  \quad\rightarrow\quad
+  |\theta_s| = \ang{45} - |\theta_{p1}| = \ang{16.85}
+\]
+but $\theta_s$ is clockwise, so \quad
+\fbox{\fbox{$\theta_s = -\ang{16.85}$}}
+
+\subsection*{Seam}
+
+\noindent
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick] (0,0) rectangle (2.4,2.4);
+  \coordinate (S) at ($(0,2.4)+(-70:2.554)$);
+  \draw[semithick] (0,2.4) -- ($(0,2.4)+(-70:3.4)$);
+  \draw[thin] (0.4,2.4) arc[start angle=0, end angle=-70, radius=0.4];
+  \node at (0.7,2.05) {\small$\ang{70}$};
+  % axes at the point where the seam meets the bottom edge
+  \draw[axis] (S) -- ++(1.6,0) node[right] {$x$};
+  \draw[axis] (S) -- ++(20:1.6) node[right] {$x'$};
+  \draw[thin] ($(S)+(0.9,0)$) arc[start angle=0, end angle=20, radius=0.9];
+  \node at ($(S)+(10:1.15)$) {\small$\theta$};
+  \draw[thin] ($(S)+(-70:0.45)$) arc[start angle=-70, end angle=0, radius=0.45];
+  \node at ($(S)+(-35:0.8)$) {\small$\ang{70}$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
+The $x'$ axis is the normal to the seam:
+\[
+  \theta + \ang{70} = \ang{90}
+  \quad\rightarrow\quad
+  \boxed{\theta = \ang{20}}
+\]
+(counterclockwise, so \emph{positive}).
+\end{minipage}
+
+\medskip
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}[x=0.075cm, y=0.075cm]
+  \coordinate (C) at (0,0);
+  \draw[thin] (0,0) -- (60,0);
+  \draw[thick] (54.08,0) arc[start angle=0, end angle=-90, radius=54.08];
+  \draw[thick] (C) -- (-56.31:54.08);
+  \draw[thick] (C) -- (-16.31:54.08);
+  \draw[semithick] (C) -- (0,-54.08);
+  \draw[dotted, thick] (-16.31:54.08) -- (51.91,0);
+  \foreach \p in {(0,0),(54.08,0),(51.91,0),(-56.31:54.08),(-16.31:54.08),(0,-54.08)}
+    \fill \p circle (0.9);
+  \node[above left] at (0,0) {$\sigma_{\text{avg}}$};
+  \node[above] at (49.5,0) {$\sigma_{x'}$};
+  \node[above right] at (53,0) {$\sigma_1$};
+  \node[below right] at (-16.31:54.08) {$(\sigma_{x'}, \tau_{x'y'})$};
+  \node[below right] at (-56.31:54.08) {$(\sigma_x, \tau_{xy})$, \ $\theta = \ang{0}$};
+  \node[below] at (0,-54.08) {$\tau_{\max}$};
+  % angles
+  \draw[force] (-56.31:44) arc[start angle=-56.31, end angle=-16.31, radius=44];
+  \node at (-37:33) {\small$2\theta = \ang{40}$};
+  \draw[force] (-56.31:12) arc[start angle=-56.31, end angle=0, radius=12];
+  \node at (-40:19) {\small$2\theta_{p1}$};
+  \draw[thin] (0:30) arc[start angle=0, end angle=-16.31, radius=30];
+  \node at (-8:35) {$\alpha$};
+  \draw[dim] (0,9) -- (51.91,9) node[midway, above] {$R\cos\alpha$};
+  \draw[dim] (66,0) -- (66,-15.19) node[midway, right] {$R\sin\alpha$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.46\textwidth}
+Rotating $2\theta = \ang{40}$ counterclockwise from the $x$ point:
+\[
+  \alpha = 2\theta_{p1} - 2\theta = \ang{56.31} - \ang{40}
+\]
+\[
+  \boxed{\alpha = \ang{16.31}}
+\]
+\end{minipage}
+
+\medskip
+\noindent
+$\rightarrow$ Graphically,
+\[
+  \sigma_{x'} = \sigma_{\text{avg}} + R\cos\alpha
+  = \SI{90}{MPa} + (\SI{54.08}{MPa})\cos(\ang{16.31})
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\sigma_{x'} = \SI{141.91}{MPa}$}}
+\]
+\[
+  \tau_{x'y'} = R\sin\alpha = (\SI{54.08}{MPa})\sin(\ang{16.31})
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\tau_{x'y'} = \SI{15.19}{MPa}$}}
+\]
+
+\end{document}
