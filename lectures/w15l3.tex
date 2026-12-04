@@ -1,0 +1,357 @@
+% Lecture notes: Week 15, Lecture 3 -- Final Exam Review Session 3
+% To hide this lecture from the website, add a line containing only:  % draft
+% To set the date shown on the website, add a line like:  % posted: 2026-09-02
+\documentclass[11pt]{article}
+\usepackage{mech2030notes}
+\begin{document}
+
+% ##################################################################
+%  WEEK 15, LECTURE 3
+% ##################################################################
+\lecture{15}{3}{Final Exam Review Session 3}
+
+% ==================================================================
+\section*{Statically Indeterminate Problems}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\begin{tikzpicture}
+  \lwall{0}{-0.9}{0.9}
+  \rwall{5}{-0.9}{0.9}
+  \draw[beam] (0,-0.35) rectangle (5,0.35);
+  \node[pin] at (0,0) {}; \node[left] at (-0.35,0) {$A$};
+  \node[pin] at (5,0) {}; \node[right] at (5.35,0) {$C$};
+  \node[pin] at (2,0) {}; \node[above] at (2,0.35) {$B$};
+  \draw[force] (2.05,0) -- (3.0,0) node[right] {$P$};
+  \node[above] at (3.9,0.35) {$E, A$};
+  \draw[dim] (0,-1.15) -- (2,-1.15) node[midway, below] {$L_1$};
+  \draw[dim] (2,-1.15) -- (5,-1.15) node[midway, below] {$L_2$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\textbf{Q:} What are $A_x$ and $C_x$?
+
+\smallskip
+(Do they depend on $L_1$ and $L_2$?)
+\end{minipage}
+
+\subsection*{FBD}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (5,0);
+  \foreach \x in {0,2,5} \node[pin] at (\x,0) {};
+  \draw[force] (-1.2,0) node[left] {$A_x$} -- (-0.08,0);
+  \draw[force] (1.2,-0.35) -- (2,-0.35);  \node[below] at (1.6,-0.4) {$P$};
+  \draw[force] (5.08,0) -- (6.2,0) node[right] {$C_x$};
+  \draw[dim] (0,0.4) -- (2,0.4) node[midway, above] {$L_1$};
+  \draw[dim] (2,0.4) -- (5,0.4) node[midway, above] {$L_2$};
+\end{tikzpicture}
+\end{center}
+
+\[
+  \textstyle\sum F_x = 0
+  \quad\rightarrow\quad
+  A_x + P + C_x = 0
+  \quad\rightarrow\quad
+  \boxed{A_x = -C_x - P}
+\]
+
+\noindent
+\textbf{Compatibility condition:}
+\qquad $\boxed{\delta_C = 0}$ \qquad ($C$ is \emph{fixed} at the wall)
+
+\subsection*{Superposition}
+
+Replace wall $C$ with the reaction force $C_x$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72, every node/.style={scale=0.9}]
+  % original
+  \begin{scope}
+    \lwall{0}{-0.7}{0.7}
+    \rwall{5}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \node[pin] at (0,0) {}; \node[left] at (-0.35,0) {$A$};
+    \node[pin] at (5,0) {}; \node[right] at (5.35,0) {$C$};
+    \node[pin] at (2,0) {}; \node[above] at (2,0.3) {$B$};
+    \draw[force] (2.05,0) -- (3.0,0) node[right] {$P$};
+  \end{scope}
+  % (I) C_x
+  \begin{scope}[shift={(0,-2.2)}]
+    \node at (-1.5,0) {\Large$=$};
+    \lwall{0}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \draw[thin, dashed] (5,0.3) -- (5.6,0.3) -- (5.6,-0.3) -- (5,-0.3);
+    \node[pin] at (0,0) {}; \node[left] at (-0.35,0) {$A$};
+    \node[pin] at (5,0) {}; \node[left] at (4.95,0) {$C$};
+    \node[pin] at (2,0) {}; \node[above] at (2,0.3) {$B$};
+    \draw[force] (5.05,0) -- (6.4,0) node[right] {$C_x$};
+    \draw[{Bar[width=2mm]}-{Stealth[length=2mm]}, thin] (5,0.6) -- (5.6,0.6) node[right] {$\delta_C^{C_x}$};
+    \draw[dim] (0,-0.75) -- (2,-0.75) node[midway, fill=white] {$L_1$};
+    \draw[dim] (2,-0.75) -- (5,-0.75) node[midway, fill=white] {$L_2$};
+    \node at (10.2,0) {$\left(\dfrac{C_x (L_1 + L_2)}{EA}\right)$};
+  \end{scope}
+  % (II) P
+  \begin{scope}[shift={(0,-4.6)}]
+    \node at (-1.5,0) {\Large$+$};
+    \lwall{0}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \draw[thin, dashed] (5,0.3) -- (5.6,0.3) -- (5.6,-0.3) -- (5,-0.3);
+    \node[pin] at (0,0) {}; \node[left] at (-0.35,0) {$A$};
+    \node[pin] at (5,0) {}; \node[left] at (4.95,0) {$C$};
+    \node[pin] at (2,0) {}; \node[above] at (2,0.3) {$B$};
+    \draw[force] (2.05,0) -- (3.0,0) node[right] {$P$};
+    \draw[{Bar[width=2mm]}-{Stealth[length=2mm]}, thin] (5,0.6) -- (5.6,0.6) node[right] {$\delta_C^{P}$};
+    \draw[dim] (0,-0.75) -- (2,-0.75) node[midway, fill=white] {$L_1$};
+    \node at (10.2,0) {$\left(\dfrac{P L_1}{EA}\right)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent
+(Only segment $AB$ carries $P$; segment $BC$ just translates rigidly.)
+
+\[
+  \delta_C = 0 = \frac{C_x (L_1 + L_2)}{EA} + \frac{P L_1}{EA}
+  \quad\rightarrow\quad
+  C_x (L_1 + L_2) + P L_1 = 0
+\]
+\begin{center}
+\fbox{\fbox{$\displaystyle C_x = -P\left(\frac{L_1}{L_1 + L_2}\right)$}}
+\end{center}
+
+\noindent
+Then
+\begin{align*}
+  A_x &= -C_x - P
+       = P\left(\frac{L_1}{L_1 + L_2}\right) - P
+       = P\left[\frac{L_1}{L_1 + L_2} - 1\right]
+       = P\left[\frac{L_1}{L_1 + L_2} - \frac{L_1 + L_2}{L_1 + L_2}\right]
+\end{align*}
+\begin{center}
+\fbox{\fbox{$\displaystyle A_x = P\left(\frac{-L_2}{L_1 + L_2}\right)$}}
+\end{center}
+
+\subsection*{Final FBD}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (5,0);
+  \foreach \x in {0,2,5} \node[pin] at (\x,0) {};
+  \draw[force] (-0.08,0) -- (-1.2,0) node[left] {$P\left(\dfrac{L_2}{L_1 + L_2}\right)$};
+  \draw[force] (1.2,-0.35) -- (2,-0.35);  \node[below] at (1.6,-0.4) {$P$};
+  \draw[force] (6.2,0) node[right] {$P\left(\dfrac{L_1}{L_1 + L_2}\right)$} -- (5.08,0);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{So, the reactions \emph{do} depend on $L_1$ and $L_2$}
+
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.6, every node/.style={scale=0.9}]
+  \lwall{0}{-0.7}{0.7}
+  \rwall{4}{-0.7}{0.7}
+  \draw[beam] (0,-0.3) rectangle (4,0.3);
+  \node[left] at (-0.4,0) {$A$};
+  \node[right] at (4.4,0) {$C$};
+  \node[pin] at (2,0) {};
+  \draw[force] (2.05,0) -- (3.0,0);
+  \node[below] at (2.5,-0.3) {$P$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.56\textwidth}
+If $L_1 = L_2 = L/2$:
+\[
+  \rightarrow\quad A_x = C_x = -\frac{P}{2}
+\]
+\end{minipage}
+
+\medskip
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.6, every node/.style={scale=0.9}]
+  \lwall{0}{-0.7}{0.7}
+  \rwall{4}{-0.7}{0.7}
+  \draw[beam] (0,-0.3) rectangle (4,0.3);
+  \node[left] at (-0.4,0) {$A$};
+  \node[right] at (4.4,0) {$C$};
+  \node[pin] at (1,0) {};
+  \draw[force] (1.05,0) -- (2.0,0);
+  \node[below] at (1.5,-0.3) {$P$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.56\textwidth}
+If $L_1 = \dfrac{L}{4}$, $L_2 = \dfrac{3L}{4}$:
+\[
+  \rightarrow\quad A_x = -\frac{3P}{4}, \qquad C_x = -\frac{P}{4}
+\]
+\end{minipage}
+
+\medskip
+\noindent
+\then\ The reaction \emph{closer} to the force ``feels'' it \emph{more}!
+
+% ==================================================================
+\clearpage
+\section*{Thermal Expansion \normalsize(Interview Question)}
+% ==================================================================
+
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+  \lwall{0}{-0.9}{0.9}
+  \rwall{5}{-0.9}{0.9}
+  \draw[beam] (0,-0.35) rectangle (5,0.35);
+  \draw[thick] (2.5,-0.35) -- (2.5,0.35);
+  \node[pin] at (0,0) {}; \node[left] at (-0.35,0) {$A$};
+  \node[pin] at (5,0) {}; \node[right] at (5.35,0) {$C$};
+  \node[pin] at (2.5,0) {}; \node[above] at (2.5,0.35) {$B$};
+  \node at (1.25,0) {Steel};
+  \node at (3.75,0) {Al};
+  \draw[dim] (0,-1.15) -- (2.5,-1.15) node[midway, below] {$L$};
+  \draw[dim] (2.5,-1.15) -- (5,-1.15) node[midway, below] {$L$};
+\end{tikzpicture}
+
+\smallskip
+(area $A = \SI{0.1}{m^2}$, \ $L = \SI{1}{m}$)
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\textbf{Q:} If the bar is heated by $\Delta T = \SI{100}{K}$, does $B$ move left or
+right?
+
+\medskip
+\textbf{Given:}
+\begin{itemize}[itemsep=2pt]
+  \item Steel: \quad $E_s = \SI{210}{GPa}$\\
+        \phantom{Steel: \quad}$\alpha_s = \SI{10e-6}{K^{-1}}$
+  \item Al: \quad $E_a = \SI{70}{GPa}$\\
+        \phantom{Al: \quad}$\alpha_a = \SI{20e-6}{K^{-1}}$
+\end{itemize}
+\end{minipage}
+
+\subsection*{FBD}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (5,0);
+  \foreach \x in {0,5} \node[pin] at (\x,0) {};
+  \draw[force] (-1.2,0) node[left] {$A_x$} -- (-0.08,0);
+  \draw[force] (5.08,0) -- (6.2,0) node[right] {$C_x$};
+\end{tikzpicture}
+\end{center}
+
+\[
+  \textstyle\sum F_x = 0
+  \quad\rightarrow\quad
+  \boxed{A_x = -C_x}
+\]
+
+\noindent
+\textbf{Compatibility condition:}
+\qquad $\boxed{\delta_C = 0}$ \qquad (fixed at the wall)
+
+\subsection*{Superposition}
+
+Replace wall $C$ with the reaction force $C_x$, and consider each material's thermal
+expansion and axial deformation separately:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72, every node/.style={scale=0.9}]
+  % steel thermal
+  \begin{scope}
+    \node[align=right, font=\small] at (-2.0,0) {thermal\\expansion};
+    \lwall{0}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \draw[thick] (2.5,-0.3) -- (2.5,0.3);
+    \draw[thin, dashed] (5,0.3) -- (5.6,0.3) -- (5.6,-0.3) -- (5,-0.3);
+    \draw[{Bar[width=2mm]}-{Stealth[length=2mm]}, thin] (5,0.6) -- (5.6,0.6) node[right] {$\delta_T^{s}$};
+    \node[below] at (1.25,-0.3) {$\alpha_s, \Delta T$};
+    \draw[dim] (0,0.65) -- (2.5,0.65) node[midway, fill=white] {$L$};
+    \node at (9.4,0) {$\big(L\,\alpha_s\,\Delta T\big)$};
+  \end{scope}
+  % Al thermal
+  \begin{scope}[shift={(0,-2.0)}]
+    \node at (-1.0,0) {\Large$+$};
+    \lwall{0}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \draw[thick] (2.5,-0.3) -- (2.5,0.3);
+    \draw[thin, dashed] (5,0.3) -- (5.6,0.3) -- (5.6,-0.3) -- (5,-0.3);
+    \draw[{Bar[width=2mm]}-{Stealth[length=2mm]}, thin] (5,0.6) -- (5.6,0.6) node[right] {$\delta_T^{a}$};
+    \node[below] at (3.75,-0.3) {$\alpha_a, \Delta T$};
+    \draw[dim] (2.5,0.65) -- (5,0.65) node[midway, fill=white] {$L$};
+    \node at (9.4,0) {$\big(L\,\alpha_a\,\Delta T\big)$};
+  \end{scope}
+  % steel axial
+  \begin{scope}[shift={(0,-4.3)}]
+    \node at (-1.0,0) {\Large$+$};
+    \node[align=right, font=\small] at (-2.6,0) {axial\\load};
+    \lwall{0}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \draw[thick] (2.5,-0.3) -- (2.5,0.3);
+    \draw[thin, dashed] (5,0.3) -- (5.6,0.3) -- (5.6,-0.3) -- (5,-0.3);
+    \draw[force] (5.05,0) -- (6.3,0) node[right] {$C_x$};
+    \draw[{Bar[width=2mm]}-{Stealth[length=2mm]}, thin] (5,0.6) -- (5.6,0.6) node[right] {$\delta_{C_x}^{s}$};
+    \node[below] at (1.25,-0.3) {$E_s, A$};
+    \draw[dim] (0,0.65) -- (2.5,0.65) node[midway, fill=white] {$L$};
+    \node at (9.4,0) {$\left(\dfrac{C_x L}{E_s A}\right)$};
+  \end{scope}
+  % Al axial
+  \begin{scope}[shift={(0,-6.6)}]
+    \node at (-1.0,0) {\Large$+$};
+    \lwall{0}{-0.7}{0.7}
+    \draw[beam] (0,-0.3) rectangle (5,0.3);
+    \draw[thick] (2.5,-0.3) -- (2.5,0.3);
+    \draw[thin, dashed] (5,0.3) -- (5.6,0.3) -- (5.6,-0.3) -- (5,-0.3);
+    \draw[force] (5.05,0) -- (6.3,0) node[right] {$C_x$};
+    \draw[{Bar[width=2mm]}-{Stealth[length=2mm]}, thin] (5,0.6) -- (5.6,0.6) node[right] {$\delta_{C_x}^{a}$};
+    \node[below] at (3.75,-0.3) {$E_a, A$};
+    \draw[dim] (2.5,0.65) -- (5,0.65) node[midway, fill=white] {$L$};
+    \node at (9.4,0) {$\left(\dfrac{C_x L}{E_a A}\right)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{align*}
+  \delta_C &= \delta_T^{s} + \delta_T^{a} + \delta_{C_x}^{s} + \delta_{C_x}^{a} \\
+           &= L\,\alpha_s\,\Delta T + L\,\alpha_a\,\Delta T
+              + \frac{C_x L}{E_s A} + \frac{C_x L}{E_a A} \\
+           &= L\left[\Delta T\,(\alpha_s + \alpha_a)
+              + \frac{C_x}{A}\left(\frac{1}{E_s} + \frac{1}{E_a}\right)\right] = 0
+\end{align*}
+\begin{center}
+\fbox{\fbox{$\displaystyle
+  C_x = -\frac{(\Delta T)\,A\,(\alpha_s + \alpha_a)}{\left(\dfrac{1}{E_s} + \dfrac{1}{E_a}\right)}
+$}}
+\end{center}
+
+\subsection*{Displacement of $B$}
+
+\then\ Then, $\delta_B$ is just the length change of the \emph{steel} bar:
+\begin{align*}
+  \delta_B &= \delta_T^{s} + \delta_{C_x}^{s}
+            = L\,\alpha_s\,\Delta T + \frac{C_x L}{E_s A} \\
+           &= L\,\alpha_s\,\Delta T
+              - \frac{(\Delta T)\,A\,(\alpha_s + \alpha_a)\,L}
+                     {\left(\dfrac{1}{E_s} + \dfrac{1}{E_a}\right) A\,E_s} \\
+           &= L(\Delta T)\left[\alpha_s - \frac{\alpha_s + \alpha_a}{1 + \dfrac{E_s}{E_a}}\right] \\
+           &= L(\Delta T)\left[10 - \frac{10 + 20}{1 + 3}\right]\times\SI{e-6}{K^{-1}} \\
+           &= L(\Delta T)\,\big(\SI{2.5e-6}{K^{-1}}\big)
+\end{align*}
+\[
+  \delta_B = (\SI{1}{m})(\SI{100}{K})(\SI{2.5e-6}{K^{-1}})
+  \qquad\Rightarrow\qquad
+  \fbox{\fbox{$\delta_B = \SI{0.25}{mm}$}}
+  \qquad (\delta_B > 0: \ B \text{ moves \emph{right}!})
+\]
+
+\end{document}
